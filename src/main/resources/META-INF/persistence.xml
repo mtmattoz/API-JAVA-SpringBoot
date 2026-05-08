@@ -5,11 +5,11 @@
              version="3.0">
 
     <persistence-unit name="aula-dbe-pu" transaction-type="RESOURCE_LOCAL">
-        <class>org.aula.model.Empresa</class>
-        <class>org.aula.model.ItemNota</class>
-        <class>org.aula.model.Nota</class>
-        <class>org.aula.model.Participante</class>
-        <class>org.aula.model.Produto</class>
+        <class>org.aula.model.Jogador</class>
+        <class>org.aula.model.Jogo</class>
+        <class>org.aula.model.Item</class>
+        <class>org.aula.model.Partida</class>
+        <class>org.aula.model.Inventario</class>
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>

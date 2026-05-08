@@ -63,4 +63,13 @@ public class Jogador {
     public void setPartidas(List<Partida> partidas) {
         this.partidas = partidas;
     }
+
+    public void addPartida(Partida partida){
+        getPartidas().add(partida);
+        partida.setJogador(this);
+    }
+    public void removePartida(Partida partida){
+        getPartidas().remove(partida);
+        partida.setJogador(null);
+    }
 }

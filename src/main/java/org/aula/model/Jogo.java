@@ -3,6 +3,7 @@ package org.aula.model;
 import jakarta.persistence.Id;
 
 import java.util.Date;
+import java.util.List;
 
 public class Jogo {
     @Id
@@ -33,4 +34,25 @@ public class Jogo {
     public void setGenero(String genero) {
         this.genero = genero;
     }
+
+    private List<Partida> partidas;
+
+    public List<Partida> getPartidas() {
+        return partidas;
+    }
+
+    public void setPartidas(List<Partida> partidas) {
+        this.partidas = partidas;
+    }
+
+
+    public void addPartida(Partida partida){
+        getPartidas().add(partida);
+        partida.setJogo(this);
+    }
+    public void removePartida(Partida partida){
+        getPartidas().remove(partida);
+        partida.setJogo(null);
+    }
+
 }

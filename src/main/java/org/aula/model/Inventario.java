@@ -2,6 +2,8 @@ package org.aula.model;
 
 import jakarta.persistence.Id;
 
+import java.util.List;
+
 public class Inventario extends Partida{
 
     @Id
@@ -24,4 +26,33 @@ public class Inventario extends Partida{
         this.quantidade = quantidade;
     }
 
+    private Jogador jogador;
+    private List<Item> itens;
+
+    @Override
+    public Jogador getJogador() {
+        return jogador;
+    }
+
+    @Override
+    public void setJogador(Jogador jogador) {
+        this.jogador = jogador;
+    }
+
+    public List<Item> getItem() {
+        return itens;
+    }
+
+    public void setItem(List<Item> item) {
+        this.itens = item;
+    }
+
+    public void addItem(Item item){
+        getItem().add(item);
+        item.setInventario(this);
+    }
+    public void removeItem(Item item){
+        getItem().remove(item);
+        item.setInventario(null);
+    }
 }

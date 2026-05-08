@@ -33,4 +33,23 @@ public class Partida extends Jogador {
     public void setPontuacao(Integer pontuacao) {
         this.pontuacao = pontuacao;
     }
+
+    private Jogo jogo;
+    private Jogador jogador;
+
+    public Jogo getJogo() {
+        return jogo;
+    }
+
+    public void setJogo(Jogo jogo) {
+        this.jogo = jogo;
+    }
+
+    public Jogador getJogador() {
+        return jogador;
+    }
+
+    public void setJogador(Jogador jogador) {
+        this.jogador = jogador;
+    }
 }

@@ -1,13 +1,19 @@
 package org.aula.model;
 
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.util.Date;
 
+@Entity
+@Table(
+        name = "Partida"
+)
 public class Partida extends Jogador {
     @Id
     private Long id;
+    @Column( name = "data")
     private Date data;
+    @Column( name = "pontuacao")
     private Integer pontuacao;
 
     public Long getId() {
@@ -34,7 +40,11 @@ public class Partida extends Jogador {
         this.pontuacao = pontuacao;
     }
 
+    @ManyToOne
+    @JoinColumn(name = "jogo_id")
     private Jogo jogo;
+    @ManyToOne
+    @JoinColumn(name = "jogador_id")
     private Jogador jogador;
 
     public Jogo getJogo() {

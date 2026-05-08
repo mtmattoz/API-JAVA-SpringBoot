@@ -3,13 +3,12 @@ package org.aula.dao;
 import jakarta.persistence.EntityManager;
 import org.aula.config.JpaConnection;
 import org.aula.model.Inventario;
-import org.springframework.stereotype.Repository;
+//import org.springframework.stereotype.Repository;//
 
 import javax.swing.text.html.parser.Entity;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 
-@Repository
 public class InventarioDao {
     private static final AtomicLong ID_SEQ = new AtomicLong(2000L);
 

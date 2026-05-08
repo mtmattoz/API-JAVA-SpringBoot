@@ -1,15 +1,16 @@
 package org.aula.model;
 
-import jakarta.persistence.Id;
-
 import java.math.BigDecimal;
+import java.util.List;
 
 public class Item {
-    @Id
+
     private Long id;
     private String nome;
     private String tipo;
     private BigDecimal valor;
+
+    private List<Inventario> inventarios;
 
     public Long getId() {
         return id;
@@ -43,13 +44,11 @@ public class Item {
         this.valor = valor;
     }
 
-    public Inventario inventario;
-
-    public Inventario getInventario() {
-        return inventario;
+    public List<Inventario> getInventarios() {
+        return inventarios;
     }
 
-    public void setInventario(Inventario inventario) {
-        this.inventario = inventario;
+    public void setInventarios(List<Inventario> inventarios) {
+        this.inventarios = inventarios;
     }
 }

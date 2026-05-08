@@ -1,14 +1,25 @@
 package org.aula.model;
 
-import jakarta.persistence.Id;
-
+import jakarta.persistence.*;
 import java.util.List;
 
-public class Inventario extends Partida{
+@Entity
+@Table(name = "Inventario")
+public class Inventario {
 
     @Id
     private Long id;
+
+    @Column(name = "quantidade")
     private Integer quantidade;
+
+    @ManyToOne
+    @JoinColumn(name = "jogador_id")
+    private Jogador jogador;
+
+    @ManyToOne
+    @JoinColumn(name = "item_id")
+    private Item item;
 
     public Long getId() {
         return id;
@@ -26,33 +37,19 @@ public class Inventario extends Partida{
         this.quantidade = quantidade;
     }
 
-    private Jogador jogador;
-    private List<Item> itens;
-
-    @Override
     public Jogador getJogador() {
         return jogador;
     }
 
-    @Override
     public void setJogador(Jogador jogador) {
         this.jogador = jogador;
     }
 
-    public List<Item> getItem() {
-        return itens;
+    public Item getItem() {
+        return item;
     }
 
-    public void setItem(List<Item> item) {
-        this.itens = item;
-    }
-
-    public void addItem(Item item){
-        getItem().add(item);
-        item.setInventario(this);
-    }
-    public void removeItem(Item item){
-        getItem().remove(item);
-        item.setInventario(null);
+    public void setItem(Item item) {
+        this.item = item;
     }
 }

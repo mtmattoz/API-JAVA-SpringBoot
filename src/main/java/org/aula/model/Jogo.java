@@ -1,15 +1,26 @@
 package org.aula.model;
 
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
-import java.util.Date;
+import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "Jogo")
 public class Jogo {
+
     @Id
     private Long id;
+
+    @Column(name = "nome")
     private String nome;
+
+    @Column(name = "genero")
     private String genero;
+
+    @OneToMany(mappedBy = "jogo",
+            cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE})
+    private List<Partida> partidas;
 
     public Long getId() {
         return id;
@@ -35,9 +46,8 @@ public class Jogo {
         this.genero = genero;
     }
 
-    private List<Partida> partidas;
-
     public List<Partida> getPartidas() {
+        if(partidas == null) partidas = new ArrayList<>();
         return partidas;
     }
 
@@ -45,14 +55,13 @@ public class Jogo {
         this.partidas = partidas;
     }
 
-
     public void addPartida(Partida partida){
         getPartidas().add(partida);
         partida.setJogo(this);
     }
+
     public void removePartida(Partida partida){
         getPartidas().remove(partida);
         partida.setJogo(null);
     }
-
 }

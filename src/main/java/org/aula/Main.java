@@ -1,17 +1,53 @@
 package org.aula;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import org.aula.model.*;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+import java.math.BigDecimal;
+import java.util.Date;
+
+public class Main {
+    public static void main (String []args){
+        Jogador jogador = new Jogador();
+        jogador.setId(2000L);
+        jogador.setNome("Mateus");
+        jogador.setNickname("mtzao");
+        jogador.setEmail("mt@gmail.com");
+
+
+        Jogo jogo = new Jogo();
+        jogo.setId(2000L);
+        jogo.setNome("Minecraft");
+        jogo.setGenero("Sobrevivencia");
+
+        Partida partida = new Partida();
+        partida.setId(2000L);
+        partida.setData(new Date(26/11/2005));
+        partida.setPontuacao(1500);
+
+        Item item = new Item();
+        item.setId(2000L);
+        item.setNome("Espada");
+        item.setTipo("Netherite");
+        item.setValor(new BigDecimal(500));
+
+
+        Inventario inventario = new Inventario();
+        inventario.setId(2000L);
+        inventario.setQuantidade(3);
+
+        System.out.println("Jogador: " + jogador.getNome());
+
+        System.out.println("Jogo: " + jogo.getNome());
+
+        System.out.println("Pontuação: " + partida.getPontuacao());
+
+        System.out.println("Item: " + item.getNome());
+
+        System.out.println("Quantidade no inventário: "
+                + inventario.getQuantidade());
+
+        System.out.println("Dono do item: "
+                + inventario.getJogador().getNome());
+
     }
 }

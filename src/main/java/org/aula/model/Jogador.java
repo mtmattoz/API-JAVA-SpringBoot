@@ -88,4 +88,14 @@ public class Jogador {
         getPartidas().remove(partida);
         partida.setJogador(null);
     }
+
+    public void addInventario(Inventario inventario){
+        getInventarios().add(inventario);
+        inventario.setJogador(this);
+    }
+
+    public void removeInventario(Inventario inventario){
+        getInventarios().remove(inventario);
+        inventario.setJogador(null);
+    }
 }

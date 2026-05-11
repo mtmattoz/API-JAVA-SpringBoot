@@ -51,5 +51,8 @@ public class InventarioDao {
             return false;
         });
     }
+    public long nextId() {
+        return ID_SEQ.incrementAndGet();
+    }
 
 }

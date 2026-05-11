@@ -11,7 +11,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 
 public class JogoDao {
-    private static final AtomicLong ID_SEQ = new AtomicLong(2000L);
+    private static final AtomicLong ID_SEQ = new AtomicLong(0L);
 
     public Jogo create(Jogo jogo){
         return JpaConnection.executeInTransaction(entityManager ->{
@@ -51,6 +51,9 @@ public class JogoDao {
             }
             return false;
         });
+    }
+    public long nextId() {
+        return ID_SEQ.incrementAndGet();
     }
 
 }

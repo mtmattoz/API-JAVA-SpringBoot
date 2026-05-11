@@ -1,6 +1,9 @@
 package org.aula.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Cascade;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -17,9 +20,8 @@ public class Inventario {
     @JoinColumn(name = "jogador_id")
     private Jogador jogador;
 
-    @ManyToOne
-    @JoinColumn(name = "item_id")
-    private Item item;
+    @OneToMany(mappedBy = "inventario", cascade = {CascadeType.PERSIST,CascadeType.MERGE,CascadeType.REMOVE})
+    private List<Item> itens;
 
     public Long getId() {
         return id;
@@ -45,11 +47,22 @@ public class Inventario {
         this.jogador = jogador;
     }
 
-    public Item getItem() {
-        return item;
+    public List<Item> getItens() {
+        return itens;
     }
 
-    public void setItem(Item item) {
-        this.item = item;
+    public void setItens(List<Item> itens) {
+        this.itens = itens;
+    }
+
+    public void addItem(Item item){
+        if(itens == null) itens = new ArrayList<>();
+        getItens().add(item);
+        item.setInventario(this);
+    }
+
+    public void removeItem(Item item){
+        getItens().remove(item);
+        item.setInventario(null);
     }
 }

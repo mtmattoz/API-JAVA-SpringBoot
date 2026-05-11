@@ -1,16 +1,25 @@
 package org.aula.model;
 
+import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.util.List;
-
+@Entity
+@Table(name="Item")
 public class Item {
-
+    @Id
     private Long id;
+    @Column(name = "name")
     private String nome;
+    @Column(name = "tipo")
     private String tipo;
+    @Column(name = "valor")
     private BigDecimal valor;
 
-    private List<Inventario> inventarios;
+    @ManyToOne
+    @JoinColumn(name = "inventario_id")
+    private Inventario inventario;
+
 
     public Long getId() {
         return id;
@@ -44,11 +53,11 @@ public class Item {
         this.valor = valor;
     }
 
-    public List<Inventario> getInventarios() {
-        return inventarios;
+    public Inventario getInventario() {
+        return inventario;
     }
 
-    public void setInventarios(List<Inventario> inventarios) {
-        this.inventarios = inventarios;
+    public void setInventario(Inventario inventario) {
+        this.inventario = inventario;
     }
 }

@@ -8,7 +8,7 @@ import java.util.Date;
 @Table(
         name = "Partida"
 )
-public class Partida extends Jogador {
+public class Partida {
     @Id
     private Long id;
     @Column( name = "data")

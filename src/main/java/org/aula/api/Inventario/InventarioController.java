@@ -1,4 +1,53 @@
 package org.aula.api.Inventario;
 
+import io.swagger.v3.oas.annotations.Operation;
+import org.aula.dao.InventarioDao;
+import org.aula.model.Inventario;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestController
+@RequestMapping("/inventario")
 public class InventarioController {
+
+    private final InventarioDao inventarioDao;
+
+    public InventarioController(InventarioDao inventarioDao) {
+        this.inventarioDao = inventarioDao;
+    }
+
+    @GetMapping("/{id}")
+    public InventarioResponse buscarPorId(@PathVariable long id) {
+        Inventario inventario = inventarioDao.findById(id);
+
+        if (inventario == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Inventario não encontrado");
+        }
+
+        return InventarioResponse.fromEntity(inventario);
+    }
+
+    @GetMapping("/next-id")
+    public long proximoId(){
+        return inventarioDao.nextId();
+    }
+
+    @PostMapping("/update")
+    public InventarioResponse atualizar(@RequestBody InventarioRequest request) {
+        if (request.id() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Id e obrigatorio para atualizacao");
+        }
+        return InventarioResponse.fromEntity(inventarioDao.update(request.toEntity()));
+    }
+
+    @PostMapping("/{id}/delete")
+    public ResponseEntity<Void> removerPorId(@PathVariable long id) {
+        if (!inventarioDao.DeleteById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Empresa nao encontrada");
+        }
+        return ResponseEntity.noContent().build();
+    }
+
 }

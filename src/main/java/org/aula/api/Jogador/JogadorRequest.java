@@ -16,9 +16,9 @@ public record JogadorRequest (
             jogador.setId(id);
         }
 
-        jogador.setNome("Mateus");
-        jogador.setNickname("mtzao");
-        jogador.setEmail("m@gmail.com");
+        jogador.setNome(nome);
+        jogador.setNickname(nickname);
+        jogador.setEmail(email);
 
         return jogador;
     }

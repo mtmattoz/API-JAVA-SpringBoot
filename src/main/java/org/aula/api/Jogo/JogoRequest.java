@@ -15,8 +15,8 @@ public record JogoRequest (
             jogo.setId(id);
         }
 
-        jogo.setNome("Mateus");
-        jogo.setGenero("masculino");
+        jogo.setNome(nome);
+        jogo.setGenero(genero);
 
         return jogo;
     }

@@ -1,6 +1,7 @@
 package org.aula.api.Jogo;
 
 import io.swagger.v3.oas.annotations.Operation;
+import org.aula.api.Inventario.InventarioResponse;
 import org.aula.dao.JogoDao;
 import org.aula.model.Jogo;
 import org.springframework.http.HttpStatus;
@@ -12,6 +13,8 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/jogo")
 public class JogoController {
@@ -20,6 +23,14 @@ public class JogoController {
 
     public JogoController(JogoDao jogoDao) {
         this.jogoDao = jogoDao;
+    }
+
+    @GetMapping
+    public List<JogoResponse> listarJogos() {
+        return jogoDao.findAll()
+                .stream()
+                .map(JogoResponse::fromEntity)
+                .toList();
     }
 
     @GetMapping("/{id}")
@@ -36,6 +47,16 @@ public class JogoController {
     @GetMapping("/next-id")
     public long proximoId(){
         return jogoDao.nextId();
+    }
+
+    @PostMapping("/create")
+    @Operation(summary = "Criar Jogo", description = "Cria um novo jogo, se o ID não for informado o sistema usa o próximo ID")
+    public ResponseEntity<JogoResponse> criar(@RequestBody JogoRequest request){
+        Jogo jogo = request.toEntity();
+        if (request.id() == null){
+            jogo.setId(jogoDao.nextId());
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(JogoResponse.fromEntity(jogoDao.create(jogo)));
     }
 
     @PostMapping("/update")

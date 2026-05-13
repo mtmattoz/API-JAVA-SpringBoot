@@ -15,7 +15,7 @@ public record InventarioRequest(
             inventario.setId(id);
         }
 
-        inventario.setQuantidade(500);
+        inventario.setQuantidade(quantidade);
 
         return inventario;
     }

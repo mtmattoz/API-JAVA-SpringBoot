@@ -2,6 +2,7 @@ package org.aula.model;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Entity
@@ -12,7 +13,7 @@ public class Partida {
     @Id
     private Long id;
     @Column( name = "data")
-    private Date data;
+    private LocalDate data;
     @Column( name = "pontuacao")
     private Integer pontuacao;
 
@@ -24,11 +25,11 @@ public class Partida {
         this.id = id;
     }
 
-    public Date getData() {
+    public LocalDate getData() {
         return data;
     }
 
-    public void setData(Date data) {
+    public void setData(LocalDate data) {
         this.data = data;
     }
 

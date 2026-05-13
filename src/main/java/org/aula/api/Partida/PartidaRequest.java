@@ -2,12 +2,13 @@ package org.aula.api.Partida;
 
 import org.aula.model.Partida;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 public record PartidaRequest (
 
         Long id,
-        Date data,
+        LocalDate data,
         Integer pontuacao
 
 ){
@@ -18,8 +19,8 @@ public record PartidaRequest (
             partida.setId(id);
         }
 
-        partida.setData(new Date(26/11/2005));
-        partida.setPontuacao(200);
+        partida.setData((data));
+        partida.setPontuacao(pontuacao);
 
         return partida;
 

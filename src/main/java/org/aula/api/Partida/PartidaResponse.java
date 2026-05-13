@@ -3,6 +3,7 @@ package org.aula.api.Partida;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.aula.model.Partida;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 
@@ -11,8 +12,8 @@ public record PartidaResponse (
 
     @Schema(description = "Identificar partida", example = "1")
     Long id,
-    @Schema(description = "Identificar data", example = "26/11/2005")
-    Date data,
+    @Schema(description = "Identificar data", example = "2026/11/26")
+    LocalDate data,
     @Schema(description = "Identificar pontuacao", example = "200")
     Integer pontuacao
 ){

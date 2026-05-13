@@ -8,6 +8,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/inventario")
 public class InventarioController {
@@ -16,6 +18,14 @@ public class InventarioController {
 
     public InventarioController(InventarioDao inventarioDao) {
         this.inventarioDao = inventarioDao;
+    }
+
+    @GetMapping
+    public List<InventarioResponse> listarInventario() {
+        return inventarioDao.findAll()
+                .stream()
+                .map(InventarioResponse::fromEntity)
+                .toList();
     }
 
     @GetMapping("/{id}")
@@ -32,6 +42,16 @@ public class InventarioController {
     @GetMapping("/next-id")
     public long proximoId(){
         return inventarioDao.nextId();
+    }
+
+    @PostMapping("/create")
+    @Operation(summary = "Criar Jogo", description = "Cria um novo jogo, se o ID não for informado o sistema usa o próximo ID")
+    public ResponseEntity<InventarioResponse> criar(@RequestBody InventarioRequest request){
+        Inventario inventario = request.toEntity();
+        if (request.id() == null){
+            inventario.setId(inventarioDao.nextId());
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(InventarioResponse.fromEntity(inventarioDao.create(inventario)));
     }
 
     @PostMapping("/update")

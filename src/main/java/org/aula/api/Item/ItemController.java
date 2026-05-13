@@ -1,12 +1,15 @@
 package org.aula.api.Item;
 
 import io.swagger.v3.oas.annotations.Operation;
+import org.aula.api.Inventario.InventarioResponse;
 import org.aula.dao.ItemDao;
 import org.aula.model.Item;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/item")
@@ -16,6 +19,15 @@ public class ItemController {
 
     public ItemController(ItemDao itemDao) {
         this.itemDao = itemDao;
+    }
+
+
+    @GetMapping
+    public List<ItemResponse> listarItem() {
+        return itemDao.findAll()
+                .stream()
+                .map(ItemResponse::fromEntity)
+                .toList();
     }
 
     @GetMapping("/{id}")
@@ -32,6 +44,16 @@ public class ItemController {
     @GetMapping("/next-id")
     public long proximoId(){
         return itemDao.nextId();
+    }
+
+    @PostMapping("/create")
+    @Operation(summary = "Criar Jogo", description = "Cria um novo jogo, se o ID não for informado o sistema usa o próximo ID")
+    public ResponseEntity<ItemResponse> criar(@RequestBody ItemRequest request){
+        Item item = request.toEntity();
+        if (request.id() == null){
+            item.setId(itemDao.nextId());
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(ItemResponse.fromEntity(itemDao.create(item)));
     }
 
     @PostMapping("/update")

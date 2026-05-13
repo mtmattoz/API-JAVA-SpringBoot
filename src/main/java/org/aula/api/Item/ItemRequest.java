@@ -17,9 +17,9 @@ public record ItemRequest (
             item.setId(id);
         }
 
-        item.setNome("Espada");
-        item.setTipo("Netherite");
-        item.setValor(new BigDecimal(500));
+        item.setNome(nome);
+        item.setTipo(tipo);
+        item.setValor(valor);
 
         return item;
     }

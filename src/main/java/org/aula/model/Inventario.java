@@ -11,6 +11,7 @@ import java.util.List;
 public class Inventario {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
     @Column(name = "quantidade")
@@ -21,7 +22,7 @@ public class Inventario {
     private Jogador jogador;
 
     @OneToMany(mappedBy = "inventario", cascade = {CascadeType.PERSIST,CascadeType.MERGE,CascadeType.REMOVE})
-    private List<Item> itens;
+    private List<Item> itens = new ArrayList<>();
 
     public Long getId() {
         return id;

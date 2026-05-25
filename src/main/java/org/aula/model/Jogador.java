@@ -10,6 +10,7 @@ import java.util.List;
 public class Jogador {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
     @Column(name = "nome")

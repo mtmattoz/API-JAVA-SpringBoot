@@ -23,21 +23,21 @@ class JpaMappingIntegrationTest {
 
         try {
 
-            Jogador jogador = novoJogador(1L, "Lucas");
+            Jogador jogador = novoJogador(null, "Lucas");
 
-            Jogo jogo = novoJogo(2L, "Minecraft");
+            Jogo jogo = novoJogo(null, "Minecraft");
 
-            Inventario inventario = novoInventario(3L);
+            Inventario inventario = novoInventario(null);
 
             Item item1 = novoItem(
-                    4L,
+                    null,
                     "Espada",
                     "Arma",
                     new BigDecimal("150")
             );
 
             Item item2 = novoItem(
-                    5L,
+                    null,
                     "Escudo",
                     "Defesa",
                     new BigDecimal("200")

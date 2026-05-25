@@ -8,6 +8,7 @@ import java.util.List;
 @Table(name="Item")
 public class Item {
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
     @Column(name = "name")
     private String nome;

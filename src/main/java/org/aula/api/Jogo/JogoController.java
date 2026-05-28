@@ -26,6 +26,7 @@ public class JogoController {
     }
 
     @GetMapping
+    @Operation(summary = "Listar Jogos", description = "Retorna todos os jogos cadastrados")
     public List<JogoResponse> listarJogos() {
         return jogoDao.findAll()
                 .stream()
@@ -34,6 +35,7 @@ public class JogoController {
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Buscar Jogo por ID", description = "Retorna um jogo pelo ID informado")
     public JogoResponse buscarPorId(@PathVariable long id) {
         Jogo item = jogoDao.findById(id);
 
@@ -45,6 +47,7 @@ public class JogoController {
     }
 
     @GetMapping("/next-id")
+    @Operation(summary = "Próximo ID", description = "Retorna o próximo ID disponível para jogo")
     public long proximoId(){
         return jogoDao.nextId();
     }
@@ -60,6 +63,7 @@ public class JogoController {
     }
 
     @PostMapping("/update")
+    @Operation(summary = "Atualizar Jogo", description = "Atualiza os dados de um jogo existente")
     public JogoResponse atualizar(@RequestBody JogoRequest request) {
         if (request.id() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Id e obrigatorio para atualizacao");
@@ -68,6 +72,7 @@ public class JogoController {
     }
 
     @PostMapping("/{id}/delete")
+    @Operation(summary = "Remover Jogo", description = "Remove um jogo pelo ID informado")
     public ResponseEntity<Void> removerPorId(@PathVariable long id) {
         if (!jogoDao.DeleteById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Jogo nao encontrado");

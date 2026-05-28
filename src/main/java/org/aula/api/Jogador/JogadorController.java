@@ -22,6 +22,7 @@ public class JogadorController {
     }
 
     @GetMapping
+    @Operation(summary = "Listar Jogadores", description = "Retorna todos os jogadores cadastrados")
     public List<JogadorResponse> listarJogadores() {
         return jogadorDao.findAll()
                 .stream()
@@ -30,6 +31,7 @@ public class JogadorController {
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Buscar Jogador por ID", description = "Retorna um jogador pelo ID informado")
     public JogadorResponse buscarPorId(@PathVariable long id) {
         Jogador item = jogadorDao.findById(id);
 
@@ -41,6 +43,7 @@ public class JogadorController {
     }
 
     @GetMapping("/next-id")
+    @Operation(summary = "Próximo ID", description = "Retorna o próximo ID disponível para jogador")
     public long proximoId(){
         return jogadorDao.nextId();
     }
@@ -56,6 +59,7 @@ public class JogadorController {
     }
 
     @PostMapping("/update")
+    @Operation(summary = "Atualizar Jogador", description = "Atualiza os dados de um jogador existente")
     public JogadorResponse atualizar(@RequestBody JogadorRequest request) {
         if (request.id() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Id e obrigatorio para atualizacao");
@@ -64,12 +68,12 @@ public class JogadorController {
     }
 
     @PostMapping("/{id}/delete")
+    @Operation(summary = "Remover Jogador", description = "Remove um jogador pelo ID informado")
     public ResponseEntity<Void> removerPorId(@PathVariable long id) {
         if (!jogadorDao.DeleteById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Jogador nao encontrado");
         }
         return ResponseEntity.noContent().build();
     }
-
 
 }

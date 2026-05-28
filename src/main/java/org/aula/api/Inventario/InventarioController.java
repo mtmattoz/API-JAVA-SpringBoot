@@ -20,6 +20,7 @@ public class InventarioController {
         this.inventarioDao = inventarioDao;
     }
 
+    @Operation(summary = "Listar inventários")
     @GetMapping
     public List<InventarioResponse> listarInventario() {
         return inventarioDao.findAll()
@@ -27,7 +28,7 @@ public class InventarioController {
                 .map(InventarioResponse::fromEntity)
                 .toList();
     }
-
+    @Operation(summary = "Buscar inventário por ID")
     @GetMapping("/{id}")
     public InventarioResponse buscarPorId(@PathVariable long id) {
         Inventario inventario = inventarioDao.findById(id);
@@ -38,14 +39,14 @@ public class InventarioController {
 
         return InventarioResponse.fromEntity(inventario);
     }
-
+    @Operation(summary = "Buscar próximo ID")
     @GetMapping("/next-id")
     public long proximoId(){
         return inventarioDao.nextId();
     }
 
     @PostMapping("/create")
-    @Operation(summary = "Criar Jogo", description = "Cria um novo jogo, se o ID não for informado o sistema usa o próximo ID")
+    @Operation(summary = "Criar Inventario", description = "Cria um novo jogo, se o ID não for informado o sistema usa o próximo ID")
     public ResponseEntity<InventarioResponse> criar(@RequestBody InventarioRequest request){
         Inventario inventario = request.toEntity();
         if (request.id() == null){
@@ -55,6 +56,10 @@ public class InventarioController {
     }
 
     @PostMapping("/update")
+    @Operation(
+            summary = "Atualizar Inventário",
+            description = "Atualiza um inventário existente pelo ID informado"
+    )
     public InventarioResponse atualizar(@RequestBody InventarioRequest request) {
         if (request.id() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Id e obrigatorio para atualizacao");
@@ -63,6 +68,10 @@ public class InventarioController {
     }
 
     @PostMapping("/{id}/delete")
+    @Operation(
+            summary = "Remover Inventário",
+            description = "Remove um inventário pelo ID"
+    )
     public ResponseEntity<Void> removerPorId(@PathVariable long id) {
         if (!inventarioDao.DeleteById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Empresa nao encontrada");

@@ -22,6 +22,7 @@ public class PartidaController {
     }
 
     @GetMapping
+    @Operation(summary = "Listar Partidas", description = "Retorna todas as partidas cadastradas")
     public List<PartidaResponse> listarPartidas() {
         return partidaDao.findAll()
                 .stream()
@@ -30,6 +31,7 @@ public class PartidaController {
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Buscar Partida por ID", description = "Retorna uma partida pelo ID informado")
     public PartidaResponse buscarPorId(@PathVariable long id) {
         Partida partida = partidaDao.findById(id);
 
@@ -41,6 +43,7 @@ public class PartidaController {
     }
 
     @GetMapping("/next-id")
+    @Operation(summary = "Próximo ID", description = "Retorna o próximo ID disponível para partida")
     public long proximoId(){
         return partidaDao.nextId();
     }
@@ -56,6 +59,7 @@ public class PartidaController {
     }
 
     @PostMapping("/update")
+    @Operation(summary = "Atualizar Partida", description = "Atualiza os dados de uma partida existente")
     public PartidaResponse atualizar(@RequestBody PartidaRequest request) {
         if (request.id() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Id e obrigatorio para atualizacao");
@@ -64,6 +68,7 @@ public class PartidaController {
     }
 
     @PostMapping("/{id}/delete")
+    @Operation(summary = "Remover Partida", description = "Remove uma partida pelo ID informado")
     public ResponseEntity<Void> removerPorId(@PathVariable long id) {
         if (!partidaDao.DeleteById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Partida nao encontrado");
